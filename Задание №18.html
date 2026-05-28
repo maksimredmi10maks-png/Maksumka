@@ -3,657 +3,84 @@
 <head>
     <meta charset="UTF-8">
     <title>КиноМонстр - Гарри Поттер</title>
-    <meta name="description" content="Киномонстр - это portal о кино" />
-    <meta name="keywords" content="фильмы, фильмы онлайн, hd, новые фильмы" />
-    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: #ffffff;
-            font-family: arial, sans-serif;
-        }
-
-        .header {
-            background-color: darkslateblue;
-            height: 177px;
-            font-size: 0.8em;
-            min-width: 900px;
-        }
-
-        .main {
-            margin-left: auto;
-            margin-right: auto;
-            width: 100%;
-        }
-
-        .logo {
-            width: 880px;
-            margin-left: auto;
-            margin-right: auto;
-            padding-bottom: 40px;
-        }
-
-        .logo_text h1 {
-            font: normal 300% "century gothic", arial, sans-serif;
-            margin: 0 0 0 9px;
-            padding: 22px 0 0 0;
-            letter-spacing: 0.1em;
-        }
-
-        .logo_text h1 a {
-            color: #fff;
-            text-decoration: none;
-        }
-
-        .logo_text h2 {
-            font: normal 100% "century gothic", arial, sans-serif;
-            color: #999;
-            margin: 5px 0 0 12px;
-        }
-
-        .menubar {
-            width: 880px;
-            height: 46px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        ul.menu {
-            float: right;
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-
-        ul.menu li {
-            float: left;
-        }
-
-        ul.menu li a {
-            font: normal 115% "century gothic", arial, sans-serif;
-            display: block;
-            height: 20px;
-            padding: 6px 20px 0 20px;
-            color: #fff;
-            text-decoration: none;
-        }
-
-        ul.menu li.selected a, ul.menu li a:hover {
-            color: #a4a400;
-        }
-
-        .site_content {
-            width: 880px;
-            margin-left: auto;
-            margin-right: auto;
-            margin-top: 20px;
-            overflow: hidden;
-            padding-bottom: 150px; 
-        }
-
-        .content {
-            float: left;
-            width: 620px;
-        }
-
-        .content h1 {
-            font: normal 170% "century gothic", arial, sans-serif;
-            color: #484848;
-            margin: 0 0 15px 0;
-        }
-
-        .content h2 {
-            font: normal 150% "century gothic", arial, sans-serif;
-            color: #484848;
-            margin: 30px 0 15px 0;
-        }
-
-        .video_player {
-            border: solid 5px #f2f2f2;
-            border-radius: 4px;
-            margin-bottom: 15px;
-            background-color: #000;
-        }
-
-        .film_info {
-            font-size: 0.9em;
-            color: #777;
-            margin-bottom: 30px;
-            border-bottom: solid 1px #f2f2f2;
-            padding-bottom: 10px;
-        }
-
-        .film_info span {
-            color: #484848;
-        }
-
-        .description_film {
-            margin-top: 20px;
-            overflow: hidden;
-            margin-bottom: 40px;
-        }
-
-        .description_film img {
-            float: left;
-            margin-right: 20px;
-            margin-bottom: 10px;
-            border: solid 5px #f2f2f2;
-            border-radius: 3px;
-            width: 150px;
-        }
-
-        .description_film p {
-            font-size: 0.95em;
-            line-height: 1.6;
-            color: #484848;
-            margin: 0;
-        }
-
-        /* --- СТИЛИ ДЛЯ ОТЗЫВОВ И ЗВЕЗД --- */
-        .reviews_container {
-            margin-bottom: 25px;
-        }
-
-        .review_block {
-            margin-bottom: 20px;
-        }
-
-        .review_name {
-            background-color: darkslateblue;
-            color: #fff;
-            padding: 6px 10px;
-            font-size: 0.95em;
-            border-radius: 3px 3px 0 0;
-            font-weight: bold;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .review_stars_display {
-            color: #ffc107;
-            font-size: 1.1em;
-        }
-
-        .review_text {
-            border: solid 1px #f2f2f2;
-            border-top: none;
-            padding: 12px 10px;
-            font-size: 0.9em;
-            color: #484848;
-            line-height: 1.5;
-            background-color: #fefefe;
-            border-radius: 0 0 3px 3px;
-        }
-
-        .review_actions {
-            margin-top: 10px;
-            text-align: right;
-        }
-
-        .review_actions button {
-            background: none;
-            border: none;
-            color: #cc0000;
-            cursor: pointer;
-            font-size: 0.9em;
-            font-weight: bold;
-            padding: 0;
-        }
-
-        .review_actions button:hover {
-            text-decoration: underline;
-        }
-
-        .rating_wrapper {
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1em;
-            color: #484848;
-        }
-
-        .star_rating {
-            display: flex;
-            flex-direction: row-reverse;
-            justify-content: flex-end;
-        }
-
-        .star_rating input {
-            display: none;
-        }
-
-        .star_rating label {
-            font-size: 24px;
-            color: #ddd;
-            cursor: pointer;
-            transition: color 0.2s ease;
-            padding: 0 2px;
-        }
-
-        .star_rating label:before {
-            content: '★';
-        }
-
-        .star_rating input:checked ~ label,
-        .star_rating label:hover,
-        .star_rating label:hover ~ label {
-            color: #ffc107;
-        }
-
-        .send_review_form input[type="text"] {
-            width: 98%;
-            height: 28px;
-            padding: 0 1%;
-            font-family: arial, sans-serif;
-            font-size: 0.95em;
-            border: solid 1px #dcdcdc;
-            border-radius: 3px;
-            margin-bottom: 15px;
-        }
-
-        .send_review_form textarea {
-            width: 98%;
-            height: 100px;
-            padding: 10px 1%;
-            font-family: arial, sans-serif;
-            font-size: 0.95em;
-            border: solid 1px #dcdcdc;
-            border-radius: 3px;
-            margin-bottom: 15px;
-            resize: vertical;
-        }
-
-        .send_review_form input[type="submit"] {
-            background-color: darkslateblue;
-            color: #fff;
-            border: none;
-            padding: 8px 20px;
-            font-size: 0.95em;
-            border-radius: 4px;
-            cursor: pointer;
-            font-family: arial, sans-serif;
-        }
-
-        .send_review_form input[type="submit"]:hover {
-            background-color: #3b3178;
-        }
-
-        .sidebar_container {
-            float: right;
-            width: 210px;
-        }
-
-        .sidebar {
-            float: right;
-            width: 210px;
-            padding: 5px 0 0 0;
-            margin: 0 0 16px 0;
-            border: solid 1px #f2f2f2;
-            border-radius: 5px;
-            background-color: #f9f9f9;
-        }
-
-        .sidebar h2 {
-            font: normal 150% "century gothic", arial, sans-serif;
-            color: #484848;
-            margin: 4px 0 5px 11px;
-        }
-
-        .search_form {
-            padding: 5px 11px 11px 11px;
-        }
-
-        .search_form input[type="text"] {
-            font: normal 100% arial, sans-serif;
-            vertical-align: middle;
-            width: 125px;
-            height: 22px;
-            padding: 0 5px;
-            border: solid 1px #dcdcdc;
-        }
-
-        .search_form input[type="submit"] {
-            font: normal 90% arial, sans-serif;
-            height: 24px;
-            margin: 8px 0 0 0;
-            display: block;
-            vertical-align: middle;
-            cursor: pointer;
-        }
-
-        .login_form {
-            padding: 5px 12px 12px 11px;
-        }
-
-        .login_form input[type="text"], .login_form input[type="password"] {
-            font: normal 100% arial, sans-serif;
-            vertical-align: middle;
-            width: 125px;
-            height: 22px;
-            padding: 0 5px;
-            margin-bottom: 8px;
-            border: solid 1px #dcdcdc;
-        }
-
-        .login_form input[type="submit"] {
-            font: normal 90% arial, sans-serif;
-            height: 24px;
-            margin: 0 0 0 0;
-            display: block;
-            vertical-align: middle;
-            cursor: pointer;
-        }
-
-        .login_form .links {
-            padding: 8px 0 0 0;
-            font-size: 80%;
-        }
-
-        .login_form a {
-            color: darkslateblue;
-            text-decoration: none;
-        }
-
-        .login_form a:hover {
-            text-decoration: underline;
-        }
-
-        .sidebar p {
-            font: normal 100% arial, sans-serif;
-            padding: 0 11px 5px 11px;
-            margin: 0 0 10px 0;
-            color: #484848;
-        }
-
-        .sidebar a.news_link {
-            color: #a4a400;
-            text-decoration: none;
-            padding: 0 11px 11px 11px;
-            display: block;
-            font-size: 90%;
-        }
-
-        .sidebar a.news_link:hover {
-            text-decoration: underline;
-        }
-
-        .sidebar ul {
-            padding: 0 11px 11px 11px;
-            margin: 0;
-            list-style: none;
-        }
-
-        .sidebar ul li {
-            padding: 4px 0;
-            overflow: hidden;
-        }
-
-        .sidebar ul li a {
-            color: #a4a400;
-            text-decoration: none;
-        }
-
-        .sidebar ul li a:hover {
-            text-decoration: underline;
-        }
-
-        .sidebar span.rating {
-            float: right;
-            color: #484848;
-        }
-
-        .footer {
-            width: 100%;
-            height: 100px;
-            padding: 24px 0;
-            text-align: center;
-            background-color: darkslateblue;
-            box-sizing: border-box;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            z-index: 999;
-            transition: transform 0.4s ease, opacity 0.4s ease;
-        }
-
-        .footer.hide-footer {
-            opacity: 0;
-            transform: translateY(100%);
-            pointer-events: none;
-        }
-
-        .footer p {
-            font: normal 100% "century gothic", arial, sans-serif;
-            color: #a8a8a8;
-            margin: 0;
-        }
-
-        .footer p a {
-            color: #a8a8a8;
-            text-decoration: none;
-        }
-
-        .footer p a:hover {
-            color: #fff;
-            text-decoration: underline;
-        }
+        body { margin: 0; padding: 0; background-color: #ffffff; font-family: arial, sans-serif; }
+        .main { width: 880px; margin: 0 auto; padding-bottom: 100px; }
+        .reviews_container { margin: 20px 0; border: 1px solid #ccc; padding: 15px; }
+        .review_block { margin-bottom: 15px; padding: 10px; border-bottom: 1px solid #eee; }
+        .review_name { font-weight: bold; color: darkslateblue; }
+        .send_review_form { margin-top: 20px; }
+        .send_review_form input, .send_review_form textarea { display: block; width: 100%; margin-bottom: 10px; padding: 8px; }
     </style>
 </head>
 <body>
 
     <div class="main">
+        <h1>Гарри Поттер и Философский камень</h1>
+        
+        <h2>Отзывы</h2>
+        <div id="reviewsContainer">Загрузка...</div>
 
-        <div class="header">
-            <div class="logo">
-                <div class="logo_text">
-                    <h1><a href="https://tiny-malasada-a64619.netlify.app">КиноМонстр</a></h1>
-                    <h2>Кино - наша страсть!</h2>
-                </div>
-            </div>
-
-            <div class="menubar">
-                <ul class="menu">
-                    <li><a href="https://tiny-malasada-a64619.netlify.app">Главная</a></li>
-                    <li class="selected"><a href="#">Фильмы</a></li>
-                    <li><a href="#">Сериалы</a></li>
-                    <li><a href="#">Рейтинг фильмов</a></li>
-                    <li><a href="#">Контакты</a></li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="site_content">
-            
-            <div class="content">
-                
-                <h1>Гарри Поттер и Философский камень</h1>
-                
-                <video class="video_player" width="560" height="315" controls poster="https://avatars.mds.yandex.net/i?id=2b9fbd8d372d67cb49e746c50325d7d0_l-4268599-images-thumbs&n=13">
-                    <source src="#" type="video/mp4">
-                </video>
-
-                <div class="film_info">
-                    рейтинг: <span>8.2 / 10</span> &nbsp;&nbsp;&nbsp;&nbsp;
-                    год: <span>2001</span> &nbsp;&nbsp;&nbsp;&nbsp;
-                    режиссер: <span>Крис Коламбус</span>
-                </div>
-
-                <h2>Описание Гарри Поттера</h2>
-                
-                <div class="description_film">
-                    <img src="https://avatars.mds.yandex.net/i?id=2b9fbd8d372d67cb49e746c50325d7d0_l-4268599-images-thumbs&n=13" alt="Постер Гарри Поттер">
-                    <p>
-                        Жизнь десятилетнего Гарри Поттера нельзя назвать сахарной: его родители умерли, когда он был младенцем, а отданный на воспитание тете и дяде мальчик терпит постоянные притеснения. Но в одиннадцатый день рождения Гарри всё меняется. Странный визитер приносит письмо, из которого мальчик узнает, что он на самом деле волшебник и зачислен в Школу Чародейства и Волшебства Хогвартс.
-                    </p>
-                </div>
-
-                <h2>Отзывы о Гарри Поттере</h2>
-
-                <div class="reviews_container" id="reviewsContainer"></div>
-
-                <form id="reviewForm" class="send_review_form">
-                    <div class="rating_wrapper">
-                        <span>Ваша оценка:</span>
-                        <div class="star_rating">
-                            <input type="radio" id="star5" name="review_rating" value="5" required/><label for="star5"></label>
-                            <input type="radio" id="star4" name="review_rating" value="4"/><label for="star4"></label>
-                            <input type="radio" id="star3" name="review_rating" value="3"/><label for="star3"></label>
-                            <input type="radio" id="star2" name="review_rating" value="2"/><label for="star2"></label>
-                            <input type="radio" id="star1" name="review_rating" value="1"/><label for="star1"></label>
-                        </div>
-                    </div>
-
-                    <input type="text" id="reviewAuthor" placeholder="ваше имя" required />
-                    <textarea id="reviewMessage" placeholder="ваш отзыв" required></textarea>
-                    <input type="submit" value="отправить" />
-                </form>
-                </div>
-
-            <div class="sidebar_container">
-                
-                <div class="sidebar">
-                    <h2>Поиск</h2>
-                    <form method="post" action="#" id="search_form" class="search_form">
-                        <input type="text" name="search_field" placeholder="ваш запрос" />
-                        <input type="submit" name="search_submit" value="найти" />
-                    </form>
-                </div>
-
-                <div class="sidebar">
-                    <h2>Вход</h2>
-                    <form method="post" action="#" id="login_form" class="login_form">
-                        <input type="text" name="login_field" placeholder="логин" />
-                        <input type="password" name="password_field" placeholder="пароль" />
-                        <input type="submit" name="login_submit" value="вход" />
-                        <div class="links">
-                            <a href="#">забыли пароль?</a> | <a href="#">регистрация</a>
-                        </div>
-                    </form>
-                </div>
-
-                <div class="sidebar">
-                    <h2>Новости</h2>
-                    <p>31.02.2018</p>
-                    <p>Мы запустили расширенный поиск</p>
-                    <a class="news_link" href="#">читать</a>
-                </div>
-
-                <div class="sidebar">
-                    <h2>Рейтинг фильмов</h2>
-                    <ul>
-                        <li><a href="#">Интерстеллар</a><span class="rating">8.1</span></li>
-                        <li><a href="#">Матрица</a><span class="rating">8.0</span></li>
-                        <li><a href="#">Безумный макс</a><span class="rating">7.5</span></li>
-                        <li><a href="#">Облачный атлас</a><span class="rating">7.4</span></li>
-                    </ul>
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="footer hide-footer">
-        <p>
-            <a href="https://tiny-malasada-a64619.netlify.app">Главная</a> | 
-            <a href="#">Фильмы</a> | 
-            <a href="#">Сериалы</a> | 
-            <a href="#">Рейтинг фильмов</a> | 
-            <a href="#">Контакты</a>
-        </p>
-        <p style="margin-top: 10px; font-size: 90%;">Автор сайта: ученик группы 24-ОИС-1 Васильев Максим</p>
+        <form id="reviewForm" class="send_review_form">
+            <input type="text" id="reviewAuthor" placeholder="Ваше имя" required />
+            <textarea id="reviewMessage" placeholder="Ваш отзыв" required></textarea>
+            <input type="number" id="reviewRating" min="1" max="5" placeholder="Оценка (1-5)" required />
+            <input type="submit" value="Отправить отзыв" />
+        </form>
     </div>
 
     <script>
-        if (!localStorage.getItem('myUserToken')) {
-            localStorage.setItem('myUserToken', 'user_' + Math.random().toString(36).substr(2, 9));
-        }
-        const currentUserId = localStorage.getItem('myUserToken');
+        // === СЮДА ВСТАВЛЯЙ СВОИ КЛЮЧИ ИЗ SUPABASE ===
+        const SUPABASE_URL = "ТВОЙ_PROJECT_URL"; 
+        const SUPABASE_ANON_KEY = "ТВОЙ_ANON_KEY";
 
+        const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         const reviewsContainer = document.getElementById('reviewsContainer');
         const reviewForm = document.getElementById('reviewForm');
 
-        function loadReviews() {
-            reviewsContainer.innerHTML = '';
-            const reviews = JSON.parse(localStorage.getItem('hp_reviews')) || [];
+        // Функция загрузки отзывов
+        async function loadReviews() {
+            const { data, error } = await supabase
+                .from('hp_reviews')
+                .select('*');
             
-            if(reviews.length === 0) {
-                reviewsContainer.innerHTML = '<p style="color: #888; font-style: italic;">Отзывов пока нет. Будьте первым!</p>';
+            if (error) {
+                reviewsContainer.innerHTML = 'Ошибка загрузки: ' + error.message;
                 return;
             }
 
-            reviews.forEach(review => {
-                const block = document.createElement('div');
-                block.className = 'review_block';
-                const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
-                const deleteButton = review.authorId === currentUserId 
-                    ? `<div class="review_actions"><button onclick="deleteReview('${review.id}')">Удалить свой отзыв</button></div>` 
-                    : '';
-
-                block.innerHTML = `
-                    <div class="review_name">
-                        <span>${review.author}</span>
-                        <span class="review_stars_display">${stars}</span>
-                    </div>
-                    <div class="review_text">
-                        ${review.message}
-                        ${deleteButton}
+            reviewsContainer.innerHTML = '';
+            data.forEach(review => {
+                reviewsContainer.innerHTML += `
+                    <div class="review_block">
+                        <div class="review_name">${review.author} (Оценка: ${review.rating})</div>
+                        <div class="review_text">${review.message}</div>
                     </div>
                 `;
-                reviewsContainer.appendChild(block);
             });
         }
 
-        reviewForm.addEventListener('submit', function(e) {
+        // Функция отправки отзыва
+        reviewForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const author = document.getElementById('reviewAuthor').value;
             const message = document.getElementById('reviewMessage').value;
-            const rating = document.querySelector('input[name="review_rating"]:checked').value;
+            const rating = document.getElementById('reviewRating').value;
 
-            const newReview = {
-                id: 'rev_' + Date.now(),
-                authorId: currentUserId,
-                author: author,
-                message: message,
-                rating: parseInt(rating)
-            };
+            const { error } = await supabase
+                .from('hp_reviews')
+                .insert([{ author, message, rating }]);
 
-            const reviews = JSON.parse(localStorage.getItem('hp_reviews')) || [];
-            reviews.push(newReview);
-            localStorage.setItem('hp_reviews', JSON.stringify(reviews));
-
-            reviewForm.reset();
-            loadReviews();
-        });
-
-        window.deleteReview = function(id) {
-            if (confirm('Вы точно хотите удалить свой отзыв?')) {
-                let reviews = JSON.parse(localStorage.getItem('hp_reviews')) || [];
-                reviews = reviews.filter(r => r.id !== id);
-                localStorage.setItem('hp_reviews', JSON.stringify(reviews));
+            if (error) {
+                alert('Ошибка: ' + error.message);
+            } else {
+                reviewForm.reset();
                 loadReviews();
             }
-        };
+        });
 
         loadReviews();
-
-        window.addEventListener('scroll', function() {
-            const footer = document.querySelector('.footer');
-            const windowHeight = window.innerHeight;
-            const scrollY = window.scrollY;
-            const documentHeight = document.documentElement.scrollHeight;
-
-            if ((windowHeight + scrollY) >= documentHeight - 2) {
-                footer.classList.remove('hide-footer');
-            } else {
-                footer.classList.add('hide-footer');
-            }
-        });
     </script>
-
 </body>
 </html>
